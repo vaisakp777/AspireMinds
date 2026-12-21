@@ -1,84 +1,95 @@
-import React, { useState,useEffect } from "react";
-import "./Navbar.css";
-import { useNavigate,useLocation } from "react-router-dom";
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Menu, X, CalendarHeart } from 'lucide-react'
+import { getUpcomingEvents } from '../data/events.js'
+import './Navbar.css'
+
+const NAV_ITEMS = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Services', to: '/services' },
+  { label: 'Events', to: '/events' },
+  { label: 'Contact', to: '/contact' },
+]
+
 function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeItem, setActiveItem] = useState("HOME");
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [currentPath, setCurrentPath] = useState(location.pathname);
-  const navItems = [
-    { text: "HOME", href: "" },
-    { text: "ABOUT US", href: "about" },
-    { text: "SERVICES", href: "services" },
-    { text: "CONTACT", href: "contact" }
-  ];
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const location = useLocation()
+  const hasUpcoming = getUpcomingEvents().length > 0
 
-  const toggleMenu = () => {
-    console.log("toggle menu");
-    setIsMenuOpen(!isMenuOpen);
-    console.log("isMenuopen",isMenuOpen);
-  };
-  console.log("Current Path:", currentPath);
-  useEffect(()=>{
-    setCurrentPath(()=>{
-      const path=location.pathname.split("/") || "";
-      navItems.forEach((item) => {
-        if (item.href === path[1]) {
-          setActiveItem(item.text);
-          
-        }
-      });
-     
-    })
+  useEffect(() => setOpen(false), [location.pathname])
 
-  })
-  const handleNavClick = (text) => {
-    setActiveItem(text);
-    
-    
-  };
-  const imageUrl = import.meta.env.VITE_IMAGE_URL ;
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
   return (
-    <header className="header">
-      <div className="nav-container">
-        <div className="logo">
-        <img src="../../images/Logo_final.jpg" alt="Logo" className="logo-placeholder"/>
+    <>
+      {hasUpcoming && (
+        <div className="announce">
+          <div className="container announce-inner">
+            <CalendarHeart aria-hidden="true" />
+            <span>
+              <span className="announce-long">
+                <strong>New workshop:</strong> Women&rsquo;s Emotional Wellness, 27 Dec, online.
+              </span>
+              <span className="announce-short">
+                <strong>Wellness workshop</strong>, 27 Dec
+              </span>
+            </span>
+            <Link to="/events#register">Reserve your seat &rarr;</Link>
+          </div>
         </div>
+      )}
+      <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
+        <div className="container nav-container">
+          <Link to="/" className="brand" aria-label="Aspire Minds home">
+            <img src="/images/logo-light.png" alt="Aspire Minds, For Positive Personal Change" />
+          </Link>
 
-        <button 
-          className={`hamburger`}
-          onClick={()=>{{toggleMenu()};console.log(isMenuOpen)}}
-          aria-label="Toggle menu"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+          <nav className={`navigation ${open ? 'is-open' : ''}`} aria-label="Main">
+            <ul className="nav-list">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    end={item.to === '/'}
+                    className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                  >
+                    {item.label}
+                    {item.to === '/events' && hasUpcoming && <span className="nav-dot" aria-label="new" />}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+            <Link to="/contact" className="btn btn-primary nav-cta">
+              Book a Session
+            </Link>
+          </nav>
 
-        <nav className={`navigation ${isMenuOpen ? 'active' : ''}`}>
-          <ul className="nav-list">
-            {navItems.map((item, index) => (
-              <li key={index} className="nav-item">
-                <a
-                  href={item.href}
-                  className={`nav-link ${activeItem === item.text ? 'active' : ''}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setIsMenuOpen(false);
-                    navigate("/"+item.href, { replace: true });
-                  }}
-                >
-                  {item.text}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </header>
-  );
+          <button
+            className="menu-toggle"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </header>
+    </>
+  )
 }
 
-export default Navbar;
+export default Navbar

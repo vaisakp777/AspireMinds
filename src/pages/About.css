@@ -1,436 +1,110 @@
-/* About.css */
-
-/* CSS Variables for consistent color scheme */
-:root {
-  --primary-bg: #F2F1ED;
-  --secondary-color: #848F6F;
-  --accent-color: #710014;
-  --text-dark: #2c2c2c;
-  --text-light: #666;
-  --white: #ffffff;
-  --shadow: rgba(0, 0, 0, 0.1);
-}
-
-/* Reset and Base Styles */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-.about-container {
-  background-color: var(--primary-bg);
-  min-height: 100vh;
-  font-family: 'Georgia', 'Times New Roman', serif;
-  line-height: 1.6;
-  color: var(--text-dark);
-  margin-top: 50px;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* Hero Section */
-.hero-section {
-  padding: 80px 0 100px;
-  background: linear-gradient(135deg, var(--primary-bg) 0%, rgba(132, 143, 111, 0.1) 100%);
-}
-
-.hero-content {
+.about-intro {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 72px;
   align-items: center;
 }
-
-.hero-text {
-  max-width: 600px;
-}
-
-.main-title {
-  font-size: 3.2rem;
-  font-weight: 700;
-  color: var(--accent-color);
-  margin-bottom: 1rem;
-  line-height: 1.2;
-}
-
-.subtitle {
-  font-size: 1.8rem;
-  color: var(--secondary-color);
-  margin-bottom: 1.5rem;
-  font-weight: 400;
-}
-
-.hero-description {
-  font-size: 1.1rem;
-  color: var(--text-light);
-  margin-bottom: 2rem;
-  line-height: 1.7;
-}
-
-.cta-button {
-  background-color: var(--accent-color);
-  color: var(--white);
-  border: none;
-  padding: 16px 32px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.cta-button:hover {
-  background-color: #8b0018;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(113, 0, 20, 0.3);
-}
-
-.hero-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.image-placeholder {
-  
-  height: 500px;
-  
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-weight: 600;
-  text-align: center;
-  
-}
-
-/* Meet Smitha Section */
-.meet-section {
-  padding: 100px 0;
-  background-color: var(--white);
-}
-
-.meet-content {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 60px;
-  align-items: center;
-}
-
-.profile-image {
- 
-  height: 300px;
-  border-radius: 50%;
-  margin: 0 auto;
-}
-
-.section-title-meet {
-  font-size: 2.5rem;
-  color: var(--accent-color);
-  margin-bottom: 1.5rem;
-  font-weight: 600;
-}
-
-.section-title.centered {
-  text-align: center;
-  margin-bottom: 2rem;
-}
-
-.intro-text {
-  font-size: 1.1rem;
-  color: var(--text-dark);
-  margin-bottom: 1.5rem;
-  line-height: 1.7;
-}
-
-.credentials-text {
-  font-size: 1rem;
-  color: var(--text-light);
-  margin-bottom: 1.5rem;
-  line-height: 1.7;
-}
-
-.benefits-list {
-  list-style: none;
-  padding-left: 0;
-}
-
-.benefits-list li {
-  padding: 8px 0;
+.about-photo {
   position: relative;
-  padding-left: 25px;
-  color: var(--text-dark);
-  font-size: 1rem;
 }
-
-.benefits-list li::before {
-  content: "✓";
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+.about-badge {
   position: absolute;
-  left: 0;
-  color: var(--accent-color);
-  font-weight: bold;
-  font-size: 1.1rem;
-}
-
-/* Services Section */
-.services-section {
-  padding: 100px 0;
-  background-color: var(--primary-bg);
-
-}
-
-.services-subtitle {
-  text-align: center;
-  font-size: 1.4rem;
-  color: var(--secondary-color);
-  margin-bottom: 3rem;
-  font-weight: 400;
-}
-
-.services-grid {
+  right: -20px;
+  bottom: 32px;
   display: flex;
-  flex-direction: 1000px 200px;
-  justify-content: center;
-  
-  gap: 40px;
-  margin-top: 3rem;
-}
-
-.service-card {
-  background-color: var(--white);
-  padding: 40px 30px;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 8px 25px var(--shadow);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-}
-
-.service-icon {
-  margin-bottom: 1.5rem;
-}
-
-.icon-placeholder {
-  font-size: 3rem;
-  color: var(--secondary-color);
-}
-
-.service-title {
-  font-size: 1.4rem;
-  color: var(--accent-color);
-  margin-bottom: 1rem;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
   font-weight: 600;
+  color: var(--ink);
 }
-
-.service-description {
-  font-size: 1rem;
-  color: var(--text-light);
-  line-height: 1.6;
+.about-badge svg {
+  color: var(--gold);
 }
-
-/* CTA Section */
-.cta-section {
-  padding: 80px 0;
-  background-color: var(--secondary-color);
+.about-list {
+  margin: 8px 0 30px;
 }
-
-.cta-content {
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.cta-title {
-  font-size: 2.2rem;
-  color: var(--white);
-  margin-bottom: 1rem;
-  font-weight: 600;
-}
-
-.cta-description {
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 2rem;
-  line-height: 1.7;
-}
-
-.cta-button-secondary {
-  background-color: var(--white);
-  color: var(--accent-color);
-  border: none;
-  padding: 16px 32px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease;
+.credentials h4 {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.credential-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.cta-button-secondary:hover {
-  background-color: var(--primary-bg);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+.areas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+.area h3 {
+  margin-bottom: 10px;
+}
+.area p {
+  margin: 0;
+  color: var(--muted);
 }
 
-/* Responsive Design */
+.quote-wrap {
+  max-width: 860px;
+}
+.quote {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.quote cite {
+  display: block;
+  margin-top: 22px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
 
-/* Tablet Styles */
-@media (max-width: 768px) {
-  .hero-content {
+.about-cta {
+  padding-top: 0;
+}
+
+@media (max-width: 900px) {
+  .about-intro {
     grid-template-columns: 1fr;
-    gap: 40px;
-    text-align: center;
+    gap: 48px;
   }
-  
-  .main-title {
-    font-size: 2.5rem;
+  .about-photo {
+    max-width: 420px;
+    margin: 0 auto;
   }
-  
-  .subtitle {
-    font-size: 1.4rem;
+  .about-badge {
+    right: -8px;
   }
-  
-  .meet-content {
+}
+@media (max-width: 640px) {
+  .areas-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
-    text-align: center;
-  }
-  
-  .services-grid {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
-  }
-  
-  .section-title {
-    font-size: 2rem;
-  }
-  
-  .cta-title {
-    font-size: 1.8rem;
-  }
-  .profile-image{
-    height: 500px;
-  }
-}
-
-/* Mobile Styles */
-@media (max-width: 480px) {
-  .container {
-    padding: 0 15px;
-  }
-  
-  .hero-section {
-    padding: 60px 0 80px;
-  }
-  
-  .main-title {
-    font-size: 2rem;
-  }
-  
-  .subtitle {
-    font-size: 1.2rem;
-  }
-  
-  .hero-description {
-    font-size: 1rem;
-  }
-  
-  .meet-section,
-  .services-section {
-    padding: 60px 0;
-  }
-  
-  .image-placeholder {
-    height: 250px;
-  }
-  
-  .profile-image {
-    
-    height: 250px;
-  }
-  
-  .services-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-  
-  .service-card {
-    padding: 30px 20px;
-  }
-  
-  .section-title {
-    font-size: 1.8rem;
-  }
-  
-  .cta-title {
-    font-size: 1.6rem;
-  }
-  
-  .cta-button,
-  .cta-button-secondary {
-    padding: 14px 28px;
-    font-size: 1rem;
-  }
-}
-
-/* Extra Small Mobile */
-@media (max-width: 320px) {
-  .main-title {
-    font-size: 1.8rem;
-  }
-  
-  .subtitle {
-    font-size: 1.1rem;
-  }
-  
-  .image-placeholder {
-    height: 200px;
-  }
-  
-  .profile-image {
-   
-    height: 200px;
-  }
-}
-
-/* Smooth scrolling for anchor links */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Focus styles for accessibility */
-.cta-button:focus,
-.cta-button-secondary:focus {
-  outline: 3px solid var(--accent-color);
-  outline-offset: 2px;
-}
-
-/* Print styles */
-@media print {
-  .cta-button,
-  .cta-button-secondary {
-    display: none;
-  }
-  
-  .about-container {
-    background-color: white !important;
-  }
-  
-  .services-section {
-    background-color: white !important;
   }
 }

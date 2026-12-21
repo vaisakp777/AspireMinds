@@ -1,12 +1,42 @@
-# React + Vite
+# Aspire Minds website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite site for Aspire Minds (Smitha Gopan, Cognitive Hypnotic Coach).
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+```
 
-## Expanding the ESLint configuration
+## Pages
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Route       | File                          |
+|-------------|-------------------------------|
+| `/`         | `src/pages/Home.jsx`          |
+| `/about`    | `src/pages/About.jsx`         |
+| `/services` | `src/pages/Curriculum.jsx`    |
+| `/events`   | `src/pages/Events.jsx`        |
+| `/contact`  | `src/pages/Contact.jsx`       |
+
+Shared colours, fonts, buttons and form styles live in `src/index.css`.
+Contact details (email, phone, address, social links) live in `src/data/site.js`.
+
+## Adding or changing an event
+
+Edit `src/data/events.js`. Put the poster in `public/images/events/` and add an
+entry to `EVENTS`. The next upcoming event is shown automatically on the home
+page, in the top announcement bar and on `/events` with its registration form.
+Once an event's date has passed it moves to "Past events" by itself.
+
+## Form emails
+
+The event registration form and the contact form send their submissions to
+`aspiremindscoaching@gmail.com` through [FormSubmit](https://formsubmit.co)
+(free, no server needed). See `src/lib/sendForm.js`.
+
+**One-time step:** the first time anyone submits a form on the live site,
+FormSubmit emails an activation link to aspiremindscoaching@gmail.com. Click
+**Activate Form** in that email; that first submission and every one after it
+will then arrive in the inbox.
