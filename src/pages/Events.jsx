@@ -21,7 +21,7 @@ import { SITE } from '../data/site.js'
 import { sendForm } from '../lib/sendForm.js'
 import './Events.css'
 
-const FEELING_ICONS = { Calm: Flower2, Relaxed: Smile, Confident: Sparkles }
+const FEELING_ICONS = { Calm: Flower2, Confident: Sparkles, Happy: Smile }
 
 function useCountdown(target) {
   const [now, setNow] = useState(() => Date.now())
@@ -281,7 +281,7 @@ function EventDetail({ event }) {
               <div>
                 <Users /><span>Fee</span>
                 <strong>
-                  <s>{formatINR(event.originalFee)}</s> {formatINR(event.fee)}
+                  {event.originalFee && <s>{formatINR(event.originalFee)}</s>} {formatINR(event.fee)}
                 </strong>
               </div>
             </div>
@@ -303,7 +303,7 @@ function EventDetail({ event }) {
       <section className="section section--white">
         <div className="container explore-grid">
           <div>
-            <span className="eyebrow eyebrow--green">What you&rsquo;ll explore</span>
+            <span className="eyebrow eyebrow--green">What you&rsquo;ll learn</span>
             <h2>One hour to understand yourself better</h2>
             <ul className="check-list explore-list">
               {event.explore.map((x) => (

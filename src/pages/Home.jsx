@@ -105,7 +105,7 @@ const Home = () => {
                 </ul>
                 <div className="home-event-cta">
                   <div className="price">
-                    <s>{formatINR(event.originalFee)}</s>
+                    {event.originalFee && <s>{formatINR(event.originalFee)}</s>}
                     <strong>{formatINR(event.fee)}</strong>
                   </div>
                   <Link to="/events#register" className="btn btn-green">
